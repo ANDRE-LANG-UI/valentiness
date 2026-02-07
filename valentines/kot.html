@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YAY! 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+      overflow: hidden;
+      animation: gradient 10s ease infinite alternate;
+    }
+
+    @keyframes gradient {
+      0% { background: linear-gradient(135deg, #ffafbd, #ffc3a0); }
+      50% { background: linear-gradient(135deg, #ff9ccf, #ffe2a0); }
+      100% { background: linear-gradient(135deg, #ffafbd, #ffc3a0); }
+    }
+
+    .card {
+      background: white;
+      padding: 50px 40px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(255,77,109,0.3), 0 0 60px rgba(255,200,200,0.2);
+      position: relative;
+      animation: popCard 0.8s ease forwards;
+    }
+
+    @keyframes popCard {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      color: #ff4d6d;
+      font-size: 42px;
+      margin-bottom: 15px;
+      text-shadow: 0 0 15px rgba(255,77,109,0.5);
+      animation: bounce 1s ease infinite alternate;
+    }
+
+    @keyframes bounce {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+
+    p {
+      color: #555;
+      font-size: 20px;
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+
+    img {
+      width: 200px;
+      margin-bottom: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(255,0,100,0.3);
+      animation: pop 0.6s ease forwards;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: float 3s linear infinite;
+      border-radius: 3px;
+    }
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: red;
+      border-radius: 50%;
+    }
+    .heart::before { top: -7px; left: 0; }
+    .heart::after { left: 7px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+      100% { transform: translateY(-400px) rotate(-45deg); opacity: 0; }
+    }
+
+      /* Random floating hearts */
+      .floating-heart {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: red;
+      transform: rotate(-45deg);
+      animation: floatHeart linear infinite;
+      border-radius: 3px;
+    }
+
+    .floating-heart::before,
+    .floating-heart::after {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .floating-heart::before { top: -7px; left: 0; }
+    .floating-heart::after { left: 7px; top: 0; }
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) rotate(-45deg); opacity: 1; }
+      100% { transform: translateY(-400px) rotate(-45deg); opacity: 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>YAY!!! 💖</h1>
+    <p>You just made me the happiest person 🥰<br>Thank you for saying yes!</p>
+    <!-- Fixed image path -->
+    <img src="8b485eaa-61f3-40e1-ac26-56ee7074974f.jpg" alt="Love">
+
+    <!-- Floating hearts -->
+    <div class="heart" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="heart" style="left: 30%; animation-delay: 0.5s;"></div>
+    <div class="heart" style="left: 50%; animation-delay: 1s;"></div>
+    <div class="heart" style="left: 70%; animation-delay: 1.5s;"></div>
+    <div class="heart" style="left: 90%; animation-delay: 2s;"></div>
+  </div>
+
+   <!-- Generate multiple floating hearts dynamically -->
+   <script>
+    const colors = ['#FF4D6D', '#FF6B81', '#FF9CCF', '#FFC0CB'];
+    for(let i = 0; i < 30; i++){
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      heart.style.background = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.setProperty('--before-color', heart.style.background);
+      document.body.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
